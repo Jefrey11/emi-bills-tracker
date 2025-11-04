@@ -1,0 +1,13 @@
+{
+  "clientId": "YOUR_GOOGLE_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com",
+  "spreadsheetId": "YOUR_SPREADSHEET_ID",
+  "scopes": "https://www.googleapis.com/auth/spreadsheets"
+}
+
+{
+  "clientId": "YOUR_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+  "spreadsheetId": "YOUR_SPREADSHEET_ID",
+  "scopes": "https://www.googleapis.com/auth/spreadsheets"
+}
+
+

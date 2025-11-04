@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly EMI & Bills Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="google-signin-client_id" content="">
+  <script>
+    // Config is fetched at runtime from config.json
+    window.APP_CONFIG = null;
+  </script>
+</head>
+<body>
+  <header class="container header">
+    <h1>Monthly EMI & Bills</h1>
+    <div class="auth">
+      <button id="signinBtn" class="btn">Sign in with Google</button>
+      <button id="signoutBtn" class="btn btn-secondary" hidden>Sign out</button>
+      <span id="userEmail" class="muted"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="row">
+        <label for="monthSelect">Month</label>
+        <select id="monthSelect"></select>
+        <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+      </div>
+      <div class="row">
+        <button id="createMonthBtn" class="btn">Create from previous month</button>
+        <button id="populateDefaultsBtn" class="btn btn-secondary">Populate defaults</button>
+        <button id="moveToNextBtn" class="btn btn-secondary">Copy to next month</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-actions">
+        <label class="toggle">
+          <input type="checkbox" id="enableAdd">
+          <span>Enable Add Row</span>
+        </label>
+        <form id="addForm" class="add-form" hidden>
+          <input type="text" id="addDate" placeholder="Date (e.g., 1-Oct-25)" required>
+          <input type="text" id="addCategory" placeholder="Category" required>
+          <input type="number" id="addAmount" placeholder="Amount" step="0.01" required>
+          <input type="text" id="addNotes" placeholder="Notes (optional)">
+          <button class="btn" type="submit">Add Row</button>
+        </form>
+      </div>
+
+      <div class="responsive-table">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th style="width: 130px;">Date</th>
+              <th>Category</th>
+              <th style="width: 120px;">Amount</th>
+              <th style="width: 80px;">Done</th>
+              <th>Notes</th>
+              <th style="width: 120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" class="right" data-label="Label">Total</td>
+              <td id="totalAmount" class="numeric" data-label="Total">0</td>
+              <td colspan="2"></td>
+            </tr>
+            <tr>
+              <td colspan="2" class="right" data-label="Label">Unpaid Total</td>
+              <td id="unpaidTotal" class="numeric" data-label="Unpaid Total">0</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="emptyState" class="muted" hidden>No rows in this month yet.</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EMI/Bills Monthly Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>EMI/Bills Monthly Tracker</h1>
+      <div class="auth">
+        <button id="signinBtn">Sign in with Google</button>
+        <button id="signoutBtn" class="secondary" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <label>
+          Month:
+          <select id="monthSelect"></select>
+        </label>
+        <button id="refreshBtn" class="secondary">Refresh</button>
+        <button id="createMonthBtn">Create from previous</button>
+      </section>
+
+      <section class="totals">
+        <div>Total: <span id="totalAll">0</span></div>
+        <div>Unpaid: <span id="totalUnpaid">0</span></div>
+      </section>
+
+      <section class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Date</th>
+              <th>Category</th>
+              <th style="width: 120px;">Amount</th>
+              <th style="width: 90px;">Done</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="add-row">
+        <h3>Add Row</h3>
+        <form id="addForm">
+          <input id="addDate" placeholder="Date (e.g., 2025-10-01)" required>
+          <input id="addCategory" placeholder="Category" required>
+          <input id="addAmount" type="number" step="0.01" placeholder="Amount" required>
+          <input id="addNotes" placeholder="Notes">
+          <button type="submit">Add</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
